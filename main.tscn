@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://dtr3a8hu6atbd"]
+
+[ext_resource type="Script" uid="uid://cpdvsk3dta4m0" path="res://main.gd" id="1_ig7tw"]
+
+[node name="Main" type="Node2D" unique_id=1371021927]
+script = ExtResource("1_ig7tw")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2005086162]
+
+[node name="Background" type="ColorRect" parent="." unique_id=341070026]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.101960786, 0.08627451, 0.14509805, 1)
+
+[node name="Player" type="ColorRect" parent="." unique_id=1837467304]
+offset_left = 595.0
+offset_top = 620.0
+offset_right = 685.0
+offset_bottom = 660.0
+color = Color(0.29803923, 0.7882353, 0.9411765, 1)
+
+[node name="SpawnerContainer" type="Node2D" parent="." unique_id=1549155647]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=120698077]
+
+[node name="DialLabel" type="Label" parent="HUD" unique_id=233135584]
+offset_left = 520.0
+offset_top = 20.0
+offset_right = 583.0
+offset_bottom = 43.0
+theme_override_font_sizes/font_size = 48
+text = "dial: 1/11"
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=1794484940]
+offset_left = 40.0
+offset_top = 25.0
+offset_right = 92.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 32
+text = "score: 0"
+
+[node name="LivesLabel" type="Label" parent="HUD" unique_id=142946044]
+offset_left = 1080.0
+offset_top = 25.0
+offset_right = 1127.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 32
+text = "lives: 3"
+
+[node name="StatusLabel" type="Label" parent="HUD" unique_id=301660959]
+offset_left = 59.0
+offset_top = 663.0
+offset_right = 99.0
+offset_bottom = 687.0
+theme_override_font_sizes/font_size = 24
+text = "\"\""
+
+[node name="GameOverLabel" type="Control" parent="HUD" unique_id=742066758]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="HUD/GameOverLabel" unique_id=1049696690]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101960786, 0.08627451, 0.14509805, 0.60784316)
+
+[node name="Card" type="ColorRect" parent="HUD/GameOverLabel" unique_id=683419767]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 300.0
+offset_right = 600.0
+offset_bottom = 340.0
+color = Color(0.14901961, 0.105882354, 0.2, 1)
+
+[node name="GameOverTitle" type="Label" parent="HUD/GameOverLabel" unique_id=1281987885]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 150.0
+offset_right = 970.0
+offset_bottom = 262.0
+theme_override_colors/font_color = Color(1, 0, 0.48235294, 1)
+theme_override_font_sizes/font_size = 115
+text = "cranked out!!!"
+
+[node name="StatsLabel" type="Label" parent="HUD/GameOverLabel" unique_id=1487082934]
+layout_mode = 0
+offset_left = 413.0
+offset_top = 281.0
+offset_right = 892.0
+offset_bottom = 359.0
+theme_override_colors/font_color = Color(0.972549, 0.9764706, 0.98039216, 1)
+theme_override_font_sizes/font_size = 57
+text = "score: 90 | dial 5/11 "
+
+[node name="RetryPromptLabel" type="Label" parent="HUD/GameOverLabel" unique_id=174556761]
+layout_mode = 0
+offset_left = 385.0
+offset_top = 382.0
+offset_right = 970.0
+offset_bottom = 456.0
+theme_override_colors/font_color = Color(1, 0.59607846, 0, 1)
+theme_override_font_sizes/font_size = 76
+text = "press [r] to retry!!"

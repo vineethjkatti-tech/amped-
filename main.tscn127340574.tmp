@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://dtr3a8hu6atbd"]
+
+[ext_resource type="Script" uid="uid://cpdvsk3dta4m0" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://cw2e2846hsyql" path="res://bg-gamble.png" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://ctjolw1qopmwt" path="res://Sprite-0003.png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://beldqdepi8wn8" path="res://Sprite-0007.png" id="4_lquwl"]
+[ext_resource type="Texture2D" uid="uid://bqsypm2g8aw53" path="res://Sprite-0008.png" id="5_7mycd"]
+[ext_resource type="AudioStream" uid="uid://dnwvnqxn5k8hd" path="res://Fighting_spirits.mp3" id="6_7mycd"]
+
+[node name="Main" type="Node2D" unique_id=1371021927]
+script = ExtResource("1_ig7tw")
+player_scale = Vector2(0.4, 0.4)
+base_item_scale = 0.4
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2005086162]
+
+[node name="Background" type="TextureRect" parent="." unique_id=1774952606]
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("2_0xm2m")
+
+[node name="Player" type="Node2D" parent="." unique_id=880793867]
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1767718218]
+texture = ExtResource("3_h2yge")
+
+[node name="SpawnerContainer" type="Node2D" parent="." unique_id=1549155647]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=120698077]
+
+[node name="DialLabel" type="Label" parent="HUD" unique_id=233135584]
+offset_left = 520.0
+offset_top = 20.0
+offset_right = 583.0
+offset_bottom = 43.0
+theme_override_font_sizes/font_size = 48
+text = "dial: 1/11"
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=1794484940]
+offset_left = 40.0
+offset_top = 25.0
+offset_right = 92.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 32
+text = "score: 0"
+
+[node name="LivesLabel" type="Label" parent="HUD" unique_id=142946044]
+offset_left = 1080.0
+offset_top = 25.0
+offset_right = 1127.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 32
+text = "lives: 3"
+
+[node name="StatusLabel" type="Label" parent="HUD" unique_id=301660959]
+offset_left = 59.0
+offset_top = 663.0
+offset_right = 99.0
+offset_bottom = 687.0
+theme_override_font_sizes/font_size = 24
+text = "\"\""
+
+[node name="GameOverLabel" type="Control" parent="HUD" unique_id=742066758]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="HUD/GameOverLabel" unique_id=1049696690]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101960786, 0.08627451, 0.14509805, 0.60784316)
+
+[node name="Card" type="ColorRect" parent="HUD/GameOverLabel" unique_id=683419767]
+layout_mode = 0
+offset_left = 560.0
+offset_top = 300.0
+offset_right = 600.0
+offset_bottom = 340.0
+color = Color(0.14901961, 0.105882354, 0.2, 1)
+
+[node name="GameOverTitle" type="Label" parent="HUD/GameOverLabel" unique_id=1281987885]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 150.0
+offset_right = 970.0
+offset_bottom = 262.0
+theme_override_colors/font_color = Color(1, 0, 0.48235294, 1)
+theme_override_font_sizes/font_size = 115
+text = "cranked out!!!"
+
+[node name="StatsLabel" type="Label" parent="HUD/GameOverLabel" unique_id=1487082934]
+layout_mode = 0
+offset_left = 413.0
+offset_top = 281.0
+offset_right = 892.0
+offset_bottom = 359.0
+theme_override_colors/font_color = Color(0.972549, 0.9764706, 0.98039216, 1)
+theme_override_font_sizes/font_size = 57
+text = "score: 90 | dial 5/11 "
+
+[node name="RetryPromptLabel" type="Label" parent="HUD/GameOverLabel" unique_id=174556761]
+layout_mode = 0
+offset_left = 385.0
+offset_top = 382.0
+offset_right = 970.0
+offset_bottom = 456.0
+theme_override_colors/font_color = Color(1, 0.59607846, 0, 1)
+theme_override_font_sizes/font_size = 76
+text = "press [r] to retry!!"
+
+[node name="Dial" type="Node2D" parent="HUD" unique_id=729261506]
+
+[node name="DialBase" type="Sprite2D" parent="HUD/Dial" unique_id=1558355579]
+position = Vector2(717, -13)
+texture = ExtResource("4_lquwl")
+centered = false
+
+[node name="DialKnob" type="TextureRect" parent="HUD/Dial/DialBase" unique_id=395071356]
+offset_left = -2.0
+offset_top = 2.0
+offset_right = 254.0
+offset_bottom = 258.0
+texture = ExtResource("5_7mycd")
+
+[node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=1995472263]
+stream = ExtResource("6_7mycd")
+autoplay = true

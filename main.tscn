@@ -1,23 +1,28 @@
 [gd_scene format=3 uid="uid://dtr3a8hu6atbd"]
 
 [ext_resource type="Script" uid="uid://cpdvsk3dta4m0" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://cw2e2846hsyql" path="res://bg-gamble.png" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://ctjolw1qopmwt" path="res://Sprite-0003.png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://beldqdepi8wn8" path="res://Sprite-0007.png" id="4_lquwl"]
+[ext_resource type="Texture2D" uid="uid://bqsypm2g8aw53" path="res://Sprite-0008.png" id="5_7mycd"]
+[ext_resource type="AudioStream" uid="uid://dnwvnqxn5k8hd" path="res://Fighting_spirits.mp3" id="6_7mycd"]
 
 [node name="Main" type="Node2D" unique_id=1371021927]
 script = ExtResource("1_ig7tw")
+player_scale = Vector2(0.4, 0.4)
+base_item_scale = 0.4
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2005086162]
 
-[node name="Background" type="ColorRect" parent="." unique_id=341070026]
+[node name="Background" type="TextureRect" parent="." unique_id=1774952606]
 offset_right = 1280.0
 offset_bottom = 720.0
-color = Color(0.101960786, 0.08627451, 0.14509805, 1)
+texture = ExtResource("2_0xm2m")
 
-[node name="Player" type="ColorRect" parent="." unique_id=1837467304]
-offset_left = 595.0
-offset_top = 620.0
-offset_right = 685.0
-offset_bottom = 660.0
-color = Color(0.29803923, 0.7882353, 0.9411765, 1)
+[node name="Player" type="Node2D" parent="." unique_id=880793867]
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1767718218]
+texture = ExtResource("3_h2yge")
 
 [node name="SpawnerContainer" type="Node2D" parent="." unique_id=1549155647]
 
@@ -110,3 +115,21 @@ offset_bottom = 456.0
 theme_override_colors/font_color = Color(1, 0.59607846, 0, 1)
 theme_override_font_sizes/font_size = 76
 text = "press [r] to retry!!"
+
+[node name="Dial" type="Node2D" parent="HUD" unique_id=729261506]
+
+[node name="DialBase" type="Sprite2D" parent="HUD/Dial" unique_id=1558355579]
+position = Vector2(717, -13)
+texture = ExtResource("4_lquwl")
+centered = false
+
+[node name="DialKnob" type="TextureRect" parent="HUD/Dial/DialBase" unique_id=395071356]
+offset_left = -2.0
+offset_top = 2.0
+offset_right = 254.0
+offset_bottom = 258.0
+texture = ExtResource("5_7mycd")
+
+[node name="BGMusic" type="AudioStreamPlayer" parent="." unique_id=1995472263]
+stream = ExtResource("6_7mycd")
+autoplay = true
